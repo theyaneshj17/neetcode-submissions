@@ -1,0 +1,31 @@
+class Solution:
+    def maxSlidingWindow(self, nums: List[int], k: int) -> List[int]:
+        
+
+        q= deque()#indices
+        l=0
+        r=0
+
+        a=[]
+
+        result=[]
+
+        for i in range(len(nums)):
+
+            heapq.heappush(a, (-nums[i], i))
+
+            while a[0][1] < i - k +1:
+
+                heapq.heappop(a)
+
+
+            if i >= k-1:
+
+                result.append(a[0][0]* -1)
+
+        return result
+
+
+
+
+
